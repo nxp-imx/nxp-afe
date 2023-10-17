@@ -14,7 +14,7 @@ fi
 mkdir $CONFIGFS/g1 || echo "  Couldn't create $CONFIGFS/g1"
 cd $CONFIGFS/g1
 echo "0x1fc9" > idVendor
-echo "0x0101" > idProduct
+echo "0x0102" > idProduct
 
 # Create english (0x409) strings
 mkdir strings/0x409 || echo "  Couldn't create $CONFIGFS/g1/strings/0x409"
@@ -37,6 +37,14 @@ echo 4  > functions/uac2.UAC2Gadget/p_ssize
 # Set 1 channel for both capture and playback
 echo 0x1 > functions/uac2.UAC2Gadget/c_chmask
 echo 0x1 > functions/uac2.UAC2Gadget/p_chmask
+
+# Playback Controls
+echo 0x1 > functions/uac2.UAC2Gadget/p_mute_present
+echo 0x1 > functions/uac2.UAC2Gadget/p_volume_present
+
+# Capture Controls
+echo 0x1 > functions/uac2.UAC2Gadget/c_mute_present
+echo 0x1 > functions/uac2.UAC2Gadget/c_volume_present
 
 # Create configuration instance for the gadget
 mkdir configs/c.1 \
