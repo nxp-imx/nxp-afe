@@ -1,4 +1,4 @@
-// Copyright 2020-2021 NXP
+// Copyright 2020-2024 NXP
 // SPDX-License-Identifier: BSD-3-Clause
 #include <stdio.h>
 #include <string>
@@ -34,7 +34,7 @@ enum class libraryType {
 } libIndex;
 
 std::unordered_map<std::string, libraryType> libraryInfo = {
-	{"libdummy", libraryType::DUMMY}, 
+	{"libdummy", libraryType::DUMMY},
 	{"libdspc", libraryType::DSPC},
 	{"libfraunhofer", libraryType::FRAUNHOFER},
 	{"libvoiceseekerlight", libraryType::VOICESEEKERLIGHT},
@@ -46,9 +46,9 @@ std::string libraryDir = "/usr/lib/nxp-afe/";
 
 /**
  * @brief Convert S32_LE to float
- * 
+ *
  * @retval value in range <-1, 1>
- * 
+ *
  * @remark Everything below -1 and above 1 is clipped to be in range.
  */
 float s32letofloat(int32_t s32Value);
@@ -70,8 +70,8 @@ static int rate 				= 16000;
 static int period_size 				= 512;
 static int buffer_size 				= period_size * 4;
 
-static const snd_pcm_format_t formatPlaybackLoop = SND_PCM_FORMAT_S32_LE; 
- 
+static const snd_pcm_format_t formatPlaybackLoop = SND_PCM_FORMAT_S32_LE;
+
 static const char * playbackOutputName 		= "spk";
 static const char * captureInputName 		= "mic";
 static int captureInputChannels 		= 6;
@@ -143,9 +143,11 @@ int main (int argc, char *argv[])
 			period_size = 800;
 			buffer_size = period_size * 4;
 			captureInputChannels = 4;
+			if (getMachineInfo() == MACHINE_IMX95EVK19)
+				captureInputChannels = 2;
 			processorSettings = {{"sample_format", "S32_LE"},
 					     {"channel2output", "0"},
-					     {"input_channels", "4"},
+					     {"input_channels", std::to_string(captureInputChannels)},
 					     {"period_size", "800"}};
 			break;
 		case libraryType::CONVERSA:
@@ -179,7 +181,7 @@ int main (int argc, char *argv[])
 		std::cout << commandUsageStr << std::endl;
 		exit(1);
 	}
-	
+
 	struct streamSettings playbackLoopbackSettings =
 	{
 		playbackLoopbackInputName,
@@ -219,7 +221,7 @@ int main (int argc, char *argv[])
 		false,
 	};
 
-	struct streamSettings captureLoopbackSettings = 
+	struct streamSettings captureLoopbackSettings =
 	{
 		captureLoopbackOutputName,
 		format,
@@ -378,7 +380,7 @@ int main (int argc, char *argv[])
 	}
 	else
 	{
-		cleanMicChannel = calloc(period_size * outputStreamChannels, sampleSize); 
+		cleanMicChannel = calloc(period_size * outputStreamChannels, sampleSize);
 	}
 
 again:
@@ -427,7 +429,6 @@ again:
 		std::cout << "Warning: Computed thread sleep time is: " << sleepTimeInUs <<
 		" . Performance could be affected. " << std::endl;
 	}
-	
 
 	err = pthread_create(&thread_playback, &tattr, thread_playback_function, NULL);
 	if (err < 0)
@@ -605,7 +606,7 @@ void *thread_playback_function(void *arg)
 				pthread_mutex_unlock(&playback_lock);
 				pthread_cond_signal(&cond_var_p);
 				if (libIndex != libraryType::CONVERSA) {
-                    try 
+                    try
                     {
                         err = playbackOutput.writeFrames(buffer, period_size * playbackOutputChannels * sampleSize);
                         if (err < 0)

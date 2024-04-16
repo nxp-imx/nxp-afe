@@ -1,3 +1,4 @@
+// Copyright 2020-2022, 2024 NXP
 // SPDX-License-Identifier: BSD-3-Clause
 #include "AFEUtilities.h"
 #include <stdlib.h>
@@ -37,4 +38,26 @@ int rateShiftControl(int val)
 
 	snd_ctl_close(ctl);
 	return 0;
+}
+
+MachineInfo getMachineInfo() {
+	MachineInfo machine = MACHINE_UNKNOWN;
+	char buf[64] = {0};
+	FILE* fileptr;
+
+	fileptr = fopen("/sys/devices/soc0/machine", "rb");
+	if (fileptr == NULL)
+		return MACHINE_UNKNOWN;
+	else if (fread(buf, sizeof(char), sizeof(buf), fileptr)) {
+		if (strstr(buf, "i.MX8M"))
+			machine = MACHINE_IMX8M;
+		else if (strstr(buf, "i.MX93 11"))
+			machine = MACHINE_IMX93EVK11;
+		else if (strstr(buf, "i.MX93 9"))
+			machine = MACHINE_IMX93QSB;
+		else if (strstr(buf, "i.MX95 19"))
+			machine = MACHINE_IMX95EVK19;
+	}
+	fclose(fileptr);
+	return machine;
 }

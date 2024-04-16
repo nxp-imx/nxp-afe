@@ -1,5 +1,5 @@
 /*----------------------------------------------------------------------------
-    Copyright 2020-2022 NXP
+    Copyright 2020-2022, 2024 NXP
     SPDX-License-Identifier: BSD-3-Clause
 ----------------------------------------------------------------------------*/
 #include <alsa/asoundlib.h>
@@ -10,6 +10,15 @@
 extern bool tuned;
 extern bool rate_shift_enable;
 
+typedef enum {
+	MACHINE_UNKNOWN = 0,
+	MACHINE_IMX8M,
+	MACHINE_IMX93EVK11,
+	MACHINE_IMX93QSB,
+	MACHINE_IMX95EVK19
+} MachineInfo;
+
 int rateShiftControl(int val);
+MachineInfo getMachineInfo();
 
 #endif
