@@ -109,7 +109,14 @@ int sampleSize;
 int main (int argc, char *argv[])
 {
 	bool restart_pipeline = false;
-	std::unordered_map<std::string, std::string> processorSettings = {{"sample_format", "S32_LE"}, {"channel2output", "0"}, {"input_channels", "6"}, {"period_size", "512"}};
+	int machine_info;
+
+	std::unordered_map<std::string, std::string> processorSettings = {
+		{"sample_format", "S32_LE"}, {"channel2output", "0"},
+		{"input_channels", "6"}, {"period_size", "512"},
+		{"machine_info", "MACHINE_UNKNOWN"},
+	};
+	machine_info = getMachineInfo();
 
 	if (argc >= 2 && libraryInfo.find(argv[1]) != libraryInfo.end()) {
 		libIndex = libraryInfo[argv[1]];
@@ -126,7 +133,8 @@ int main (int argc, char *argv[])
 			processorSettings = {{"sample_format", "S32_LE"},
 					     {"channel2output", "0"},
 					     {"input_channels", "6"},
-					     {"period_size", "768"}};
+					     {"period_size", "768"},
+					     {"machine_info", std::to_string(machine_info)}};
 			break;
 		case libraryType::FRAUNHOFER:
 			libraryName = libraryDir + "libfraunhoferimpl.so";
@@ -136,19 +144,21 @@ int main (int argc, char *argv[])
 			processorSettings = {{"sample_format", "FLOAT_LE"},
 					     {"channel2output", "0"},
 					     {"input_channels", "6"},
-					     {"period_size", "512"}};
+					     {"period_size", "512"},
+					     {"machine_info", std::to_string(machine_info)}};
 			break;
 		case libraryType::VOICESEEKERLIGHT:
 			libraryName = libraryDir + "libvoiceseekerlight.so";
 			period_size = 800;
 			buffer_size = period_size * 4;
 			captureInputChannels = 4;
-			if (getMachineInfo() == MACHINE_IMX95EVK19)
+			if (machine_info == MACHINE_IMX95EVK19)
 				captureInputChannels = 2;
 			processorSettings = {{"sample_format", "S32_LE"},
 					     {"channel2output", "0"},
 					     {"input_channels", std::to_string(captureInputChannels)},
-					     {"period_size", "800"}};
+					     {"period_size", "800"},
+					     {"machine_info", std::to_string(machine_info)}};
 			break;
 		case libraryType::CONVERSA:
 			libraryName = libraryDir + "libconversa.so";
@@ -158,7 +168,8 @@ int main (int argc, char *argv[])
 			processorSettings = {{"sample_format", "S32_LE"},
 					     {"channel2output", "0"},
 					     {"input_channels", "4"},
-					     {"period_size", "192"}};
+					     {"period_size", "192"},
+					     {"machine_info", std::to_string(machine_info)}};
 
 			restart_pipeline = true;
 			break;
