@@ -471,8 +471,10 @@ again:
 	}
 	catch (AudioStreamException & e)
 	{
-		std::cout << e.what() << std::endl;
-		std::cout << e.getSource() << std::endl;
+        if (e.getErrorCode() != (int)StreamErrors::eStreamIsClose) {
+            std::cout << e.what() << std::endl;
+            std::cout << e.getSource() << std::endl;
+        }
 	}
 
 	try
