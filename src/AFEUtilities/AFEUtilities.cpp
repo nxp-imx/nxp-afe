@@ -57,6 +57,8 @@ MachineInfo getMachineInfo() {
 			machine = MACHINE_IMX93QSB;
 		else if (strstr(buf, "i.MX95 19"))
 			machine = MACHINE_IMX95EVK19;
+		else if (strstr(buf, "i.MX95 15"))
+			machine = MACHINE_IMX95EVK15;
 	}
 	fclose(fileptr);
 	return machine;
