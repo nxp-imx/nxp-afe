@@ -17,6 +17,8 @@ typedef enum {
 	MACHINE_IMX93QSB,
 	MACHINE_IMX95EVK19,
 	MACHINE_IMX95EVK15,
+	MACHINE_IMX91EVK11,
+	MACHINE_IMX91QSB,
 } MachineInfo;
 
 int rateShiftControl(int val);
