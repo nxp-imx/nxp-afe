@@ -23,6 +23,7 @@ std::string commandUsageStr =
     "./afe libfraunhofer\n" \
     "./afe libvoiceseekerlight\n" \
     "./afe libconversa\n" \
+    "./afe libvoiceaec"
     "./afe <lib> <reference_signal>";
 
 enum class libraryType {
@@ -30,7 +31,8 @@ enum class libraryType {
     DSPC,
     FRAUNHOFER,
     VOICESEEKERLIGHT,
-    CONVERSA
+    CONVERSA,
+    VOICEAEC
 } libIndex;
 
 std::unordered_map<std::string, libraryType> libraryInfo = {
@@ -38,7 +40,8 @@ std::unordered_map<std::string, libraryType> libraryInfo = {
 	{"libdspc", libraryType::DSPC},
 	{"libfraunhofer", libraryType::FRAUNHOFER},
 	{"libvoiceseekerlight", libraryType::VOICESEEKERLIGHT},
-	{"libconversa", libraryType::CONVERSA}
+	{"libconversa", libraryType::CONVERSA},
+	{"libvoiceaec", libraryType::VOICEAEC}
 };
 
 std::string libraryName;
@@ -172,6 +175,18 @@ int main (int argc, char *argv[])
 					     {"machine_info", std::to_string(machine_info)}};
 
 			restart_pipeline = true;
+			break;
+		case libraryType::VOICEAEC:
+			libraryName = libraryDir + "libvoiceaec.so";
+			period_size = 512;
+			buffer_size = period_size * 4;
+			captureInputChannels = 1;
+			processorSettings = {{"sample_format", "S32_LE"},
+					     {"channel2output", "0"},
+					     {"input_channels", "1"},
+					     {"period_size", "512"},
+					     {"machine_info", std::to_string(machine_info)}};
+
 			break;
 		default:
 			break;
@@ -354,6 +369,7 @@ int main (int argc, char *argv[])
 		impl->openProcessor();
 		break;
 	case libraryType::VOICESEEKERLIGHT:
+	case libraryType::VOICEAEC:
 		impl->openProcessor(&processorSettings);
 		break;
 	case libraryType::CONVERSA:
