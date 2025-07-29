@@ -134,3 +134,8 @@ demonstration. So you will hear speech mixed with playback music.
 2. `./afe libconversa &`
 3. `./afe_uac &`
 4. `Connect the Conversa Tuning Tool from PC`
+
+## Using VoiceAEC library
+1. `./afe libvoiceaec &`
+2. `aplay S32LE16000.wav &`
+3. `arecord -d10 -fS32_LE -r16000 -c1 voiceaec_afe_on.wav`
