@@ -2,23 +2,23 @@
   "SPDXID": "SPDXRef-DOCUMENT",
   "spdxVersion": "SPDX-2.3",
   "creationInfo": {
-    "created": "2025-11-12T07:06:03Z",
+    "created": "2026-01-26T02:19:35Z",
     "creators": [
       "Organization: NXP"
     ],
-    "licenseListVersion": "3.20"
+    "licenseListVersion": "3.26"
   },
-  "name": "nxp-afe-LF_6.12.49_2.2.0",
+  "name": "nxp-afe-LF_6.18.2_1.0.0",
   "dataLicense": "CC0-1.0",
-  "documentNamespace": "https://nxp.com/spdx/d5762d18-0fc2-4067-9938-0e1c43aed352",
+  "documentNamespace": "https://nxp.com/spdx/b1d65215-bbe7-4052-a28a-f8adfe6951ab",
   "packages": [
     {
-      "SPDXID": "SPDXRef-package-d5762d18-0fc2-4067-9938-0e1c43aed352",
+      "SPDXID": "SPDXRef-package-b1d65215-bbe7-4052-a28a-f8adfe6951ab",
       "name": "nxp-afe",
-      "versionInfo": "LF_6.12.49_2.2.0",
+      "versionInfo": "LF_6.18.2_1.0.0",
       "licenseConcluded": "(BSD-3-Clause)",
       "licenseDeclared": "(BSD-3-Clause)",
-      "downloadLocation": "https://github.com/nxp-imx/nxp-afe -b lf-6.12.49-2.2.0",
+      "downloadLocation": "https://github.com/nxp-imx/nxp-afe -b lf-6.18.2-1.0.0",
       "originator": "Organization: NXP",
       "supplier": "NOASSERTION",
       "externalRefs": [],
@@ -29,7 +29,7 @@
     {
       "spdxElementId": "SPDXRef-DOCUMENT",
       "relationshipType": "DESCRIBES",
-      "relatedSpdxElement": "SPDXRef-package-d5762d18-0fc2-4067-9938-0e1c43aed352"
+      "relatedSpdxElement": "SPDXRef-package-b1d65215-bbe7-4052-a28a-f8adfe6951ab"
     }
   ]
 }
